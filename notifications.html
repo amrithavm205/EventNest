@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notifications - EventNest</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Georgia, serif;
+}
+
+body{
+    background:#fdf6ee;
+}
+
+/* Header */
+
+.header{
+    background:white;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header h1{
+    color:#c68db2;
+}
+
+/* Back Button */
+
+.back-btn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    text-decoration:none;
+    background:white;
+    color:#c68db2;
+    padding:10px 15px;
+    border-radius:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Notifications Container */
+
+.container{
+    width:85%;
+    margin:40px auto;
+}
+
+.notification{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:15px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    border-left:6px solid #c68db2;
+}
+
+.notification h3{
+    color:#c68db2;
+    margin-bottom:10px;
+}
+
+.notification p{
+    margin-bottom:8px;
+}
+
+.time{
+    color:gray;
+    font-size:14px;
+}
+
+</style>
+</head>
+<body>
+
+<a href="profile.html" class="back-btn">
+← Profile
+</a>
+
+<div class="header">
+    <h1>🔔 Notifications</h1>
+</div>
+
+<div class="container">
+
+    <div class="notification">
+        <h3>Registration Confirmed</h3>
+
+        <p>
+        Your registration for Tech Symposium has been successfully confirmed.
+        </p>
+
+        <span class="time">
+        2 hours ago
+        </span>
+    </div>
+
+    <div class="notification">
+        <h3>Upcoming Event Reminder</h3>
+
+        <p>
+        Tech Symposium starts in 3 days. Don't forget to attend.
+        </p>
+
+        <span class="time">
+        Today
+        </span>
+    </div>
+
+    <div class="notification">
+        <h3>Workshop Update</h3>
+
+        <p>
+        AI Workshop venue has been changed to Lab Block - Room 205.
+        </p>
+
+        <span class="time">
+        Yesterday
+        </span>
+    </div>
+
+    <div class="notification">
+        <h3>New Event Added</h3>
+
+        <p>
+        Music Night registrations are now open.
+        </p>
+
+        <span class="time">
+        2 days ago
+        </span>
+    </div>
+
+    <div class="notification">
+        <h3>Registration Successful</h3>
+
+        <p>
+        You have successfully registered for Dance Fest.
+        </p>
+
+        <span class="time">
+        5 days ago
+        </span>
+    </div>
+
+</div>
+
+</body>
+</html>

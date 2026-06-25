@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Settings - EventNest</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Georgia, serif;
+}
+
+body{
+    background:#fdf6ee;
+}
+
+/* Header */
+
+.header{
+    background:white;
+    padding:20px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header h1{
+    color:#c68db2;
+}
+
+/* Back Button */
+
+.back-btn{
+    position:absolute;
+    top:20px;
+    left:20px;
+    text-decoration:none;
+    background:white;
+    color:#c68db2;
+    padding:10px 15px;
+    border-radius:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+/* Container */
+
+.container{
+    width:80%;
+    margin:40px auto;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    margin-bottom:25px;
+    border-radius:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+}
+
+.card h2{
+    color:#c68db2;
+    margin-bottom:20px;
+}
+
+.input-group{
+    margin-bottom:15px;
+}
+
+label{
+    display:block;
+    margin-bottom:5px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:10px;
+}
+
+button{
+    background:#c68db2;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#b1729c;
+}
+
+.theme-options{
+    margin-top:10px;
+}
+
+.theme-options label{
+    display:block;
+    margin-bottom:10px;
+}
+
+.logout-btn{
+    background:#ff5c5c;
+}
+
+.logout-btn:hover{
+    background:#e04848;
+}
+
+</style>
+</head>
+<body>
+
+<a href="profile.html" class="back-btn">
+← Profile
+</a>
+
+<div class="header">
+    <h1>⚙️ Settings</h1>
+</div>
+
+<div class="container">
+
+    <!-- Profile Settings -->
+
+    <div class="card">
+
+        <h2>👤 Profile Information</h2>
+
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" value="Amritha">
+        </div>
+
+        <div class="input-group">
+            <label>Email</label>
+            <input type="email" value="amritha@email.com">
+        </div>
+
+        <div class="input-group">
+            <label>Phone Number</label>
+            <input type="text" value="9876543210">
+        </div>
+
+        <button onclick="saveProfile()">
+            Save Changes
+        </button>
+
+    </div>
+
+    <!-- Password -->
+
+    <div class="card">
+
+        <h2>🔒 Change Password</h2>
+
+        <div class="input-group">
+            <label>Current Password</label>
+            <input type="password">
+        </div>
+
+        <div class="input-group">
+            <label>New Password</label>
+            <input type="password">
+        </div>
+
+        <div class="input-group">
+            <label>Confirm Password</label>
+            <input type="password">
+        </div>
+
+        <button onclick="changePassword()">
+            Update Password
+        </button>
+
+    </div>
+
+    <!-- Notifications -->
+
+    <div class="card">
+
+        <h2>🔔 Notification Preferences</h2>
+
+        <label>
+            <input type="checkbox" checked>
+            Event Updates
+        </label>
+
+        <br>
+
+        <label>
+            <input type="checkbox" checked>
+            Registration Alerts
+        </label>
+
+        <br>
+
+        <label>
+            <input type="checkbox">
+            Promotional Emails
+        </label>
+
+        <br><br>
+
+        <button onclick="saveNotifications()">
+            Save Preferences
+        </button>
+
+    </div>
+
+    <!-- Theme -->
+
+    <div class="card">
+
+        <h2>🌙 Appearance</h2>
+
+        <div class="theme-options">
+
+            <label>
+                <input type="radio" name="theme" id="lightTheme" checked>
+                Light Mode
+            </label>
+
+            <label>
+                <input type="radio" name="theme" id="darkTheme">
+                Dark Mode
+            </label>
+
+        </div>
+
+        <br>
+
+        <button onclick="saveTheme()">
+            Save Theme
+        </button>
+
+    </div>
+
+    <!-- Logout -->
+
+    <div class="card">
+
+        <h2>🚪 Account</h2>
+
+        <button class="logout-btn"
+        onclick="logout()">
+            Logout
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+function saveProfile(){
+    alert("✅ Profile Updated Successfully");
+}
+
+function changePassword(){
+    alert("✅ Password Updated Successfully");
+}
+
+function saveNotifications(){
+    alert("✅ Notification Preferences Saved");
+}
+
+function saveTheme(){
+
+    if(document.getElementById("darkTheme").checked){
+
+        document.body.style.background = "#222";
+        document.body.style.color = "white";
+
+    }
+    else{
+
+        document.body.style.background = "#fdf6ee";
+        document.body.style.color = "black";
+
+    }
+
+    alert("✅ Theme Settings Saved");
+}
+
+function logout(){
+
+    let confirmLogout =
+    confirm("Are you sure you want to logout?");
+
+    if(confirmLogout){
+
+        localStorage.removeItem("loggedIn");
+
+        alert("Logged Out Successfully");
+
+        window.location.href = "login.html";
+
+    }
+}
+
+</script>
+
+</body>
+</html>

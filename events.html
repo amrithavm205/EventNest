@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Events - EventNest</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Georgia, serif;
+}
+
+body{
+    background:#fdf6ee;
+}
+
+/* Navbar */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 60px;
+    background:white;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo{
+    font-size:24px;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    gap:30px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:black;
+    font-size:18px;
+}
+
+.nav-links a:hover{
+    color:#c68db2;
+}
+
+/* Header */
+
+.header{
+    text-align:center;
+    padding:40px;
+}
+
+.header h1{
+    font-size:50px;
+    margin-bottom:10px;
+}
+
+.header p{
+    font-size:20px;
+}
+
+/* Search */
+
+.search-box{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.search-box input{
+    width:350px;
+    padding:12px;
+    border:1px solid #ccc;
+    border-radius:25px;
+    font-size:16px;
+}
+
+/* Filter Buttons */
+
+.filters{
+    text-align:center;
+    margin-bottom:30px;
+}
+
+.filters button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:20px;
+    background:#c68db2;
+    color:white;
+    cursor:pointer;
+}
+
+.filters button:hover{
+    background:#b1729c;
+}
+
+/* Event Cards */
+
+.events-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:25px;
+    padding:20px;
+}
+
+.card{
+    width:300px;
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:translateY(-8px);
+}
+
+.card h2{
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:10px;
+}
+
+.card button{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:20px;
+    background:#c68db2;
+    color:white;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#b1729c;
+}
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:white;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+
+<nav>
+
+<div class="logo">EventNest</div>
+
+<div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="about.html">About</a>
+    <a href="events.html">Events</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="login.html">Login</a>
+</div>
+
+</nav>
+
+<!-- Header -->
+
+<section class="header">
+    <h1>Upcoming Events</h1>
+    <p>Find and register for exciting events</p>
+</section>
+
+<!-- Search -->
+
+<div class="search-box">
+    <input
+    type="text"
+    id="searchInput"
+    placeholder="Search Events..."
+    onkeyup="searchEvents()">
+</div>
+
+<!-- Filters -->
+
+<div class="filters">
+
+<button onclick="filterEvents('all')">All</button>
+
+<button onclick="filterEvents('technical')">
+Technical
+</button>
+
+<button onclick="filterEvents('cultural')">
+Cultural
+</button>
+
+<button onclick="filterEvents('sports')">
+Sports
+</button>
+
+<button onclick="filterEvents('workshop')">
+Workshop
+</button>
+
+</div>
+
+<!-- Event Cards -->
+
+<div class="events-container">
+
+<div class="card technical">
+<h2>Tech Symposium</h2>
+<p>📅 15 July 2026</p>
+<p>📍 College Auditorium</p>
+<p>💰 Fee: ₹200</p>
+<button onclick="registerEvent('Tech Symposium')">
+Register
+</button>
+</div>
+
+<div class="card cultural">
+<h2>Dance Fest</h2>
+<p>📅 20 July 2026</p>
+<p>📍 Main Hall</p>
+<p>💰 Fee: ₹100</p>
+<button onclick="registerEvent('Dance Fest')">
+Register
+</button>
+</div>
+
+<div class="card sports">
+<h2>Football Tournament</h2>
+<p>📅 25 July 2026</p>
+<p>📍 Sports Ground</p>
+<p>💰 Fee: ₹150</p>
+<button onclick="registerEvent('Football Tournament')">
+Register
+</button>
+</div>
+
+<div class="card workshop">
+<h2>Photography Workshop</h2>
+<p>📅 30 July 2026</p>
+<p>📍 Seminar Hall</p>
+<p>💰 Fee: ₹250</p>
+<button onclick="registerEvent('Photography Workshop')">
+Register
+</button>
+</div>
+
+<div class="card technical">
+<h2>AI Workshop</h2>
+<p>📅 5 August 2026</p>
+<p>📍 Lab Block</p>
+<p>💰 Fee: ₹300</p>
+<button onclick="registerEvent('AI Workshop')">
+Register
+</button>
+</div>
+
+<div class="card cultural">
+<h2>Music Night</h2>
+<p>📅 10 August 2026</p>
+<p>📍 Open Stage</p>
+<p>💰 Fee: ₹120</p>
+<button onclick="registerEvent('Music Night')">
+Register
+</button>
+</div>
+
+</div>
+
+<footer>
+
+<h3>EventNest</h3>
+<p>Connect • Learn • Celebrate</p>
+
+</footer>
+
+<script>
+
+/* Search */
+
+function searchEvents(){
+
+let input =
+document.getElementById("searchInput")
+.value.toLowerCase();
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+let text =
+card.innerText.toLowerCase();
+
+if(text.includes(input)){
+card.style.display="block";
+}
+else{
+card.style.display="none";
+}
+
+});
+
+}
+
+/* Filter */
+
+function filterEvents(category){
+
+let cards =
+document.querySelectorAll(".card");
+
+cards.forEach(card => {
+
+if(category === "all"){
+card.style.display = "block";
+}
+else if(card.classList.contains(category)){
+card.style.display = "block";
+}
+else{
+card.style.display = "none";
+}
+
+});
+
+}
+
+/* Register Button */
+
+function registerEvent(eventName){
+
+if(localStorage.getItem("loggedIn") === "true"){
+
+    alert(
+    "You selected: " + eventName +
+    "\nRedirecting to Registration Page..."
+    );
+
+    // Save selected event
+    localStorage.setItem("selectedEvent", eventName);
+
+    window.location.href = "register.html";
+
+}
+else{
+
+    alert("Please Login First to Register for an Event!");
+
+    window.location.href = "login.html";
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

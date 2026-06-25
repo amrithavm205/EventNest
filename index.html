@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>EventNest</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Georgia, serif;
+}
+
+body{
+    background-image:url("background.jpg");
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    min-height:100vh;
+}
+
+/* Navbar */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:25px 60px;
+}
+
+.logo{
+    font-size:20px;
+    font-weight:bold;
+}
+
+.nav-links{
+    display:flex;
+    gap:40px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:black;
+    font-size:20px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#b46d92;
+}
+
+.profile img{
+    width:40px;
+    cursor:pointer;
+}
+
+/* Hero Section */
+
+.hero{
+    height:80vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:90px;
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:24px;
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:15px 35px;
+    border:none;
+    border-radius:30px;
+    background:#c68db2;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.hero button:hover{
+    background:#b1729c;
+    transform:scale(1.05);
+}
+
+/* Featured Events */
+
+.events{
+    padding:60px;
+    text-align:center;
+}
+
+.events h2{
+    margin-bottom:40px;
+    font-size:40px;
+}
+
+.event-container{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+}
+
+.card{
+    width:280px;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.1);
+}
+
+.card h3{
+    margin-bottom:10px;
+}
+
+.card p{
+    margin-bottom:10px;
+}
+
+.card button{
+    background:#c68db2;
+    color:white;
+    border:none;
+    padding:10px 20px;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+.card button:hover{
+    background:#b1729c;
+}
+
+/* Footer */
+
+footer{
+    text-align:center;
+    padding:20px;
+    margin-top:40px;
+    background:rgba(255,255,255,0.4);
+}
+.profile-menu{
+    position:relative;
+}
+
+.profile-btn{
+    width:50px;
+    height:50px;
+    border:none;
+    border-radius:50%;
+    background:white;
+    font-size:24px;
+    cursor:pointer;
+}
+
+.dropdown{
+    display:none;
+    position:absolute;
+    top:60px;
+    right:0;
+    width:220px;
+    background:white;
+    border-radius:15px;
+}
+
+.profile-menu:hover .dropdown{
+    display:block;
+}
+
+</style>
+</head>
+<script>
+
+function checkRegister(){
+
+    if(localStorage.getItem("loggedIn") === "true"){
+
+        window.location.href = "register.html";
+
+    }
+    else{
+
+        alert("Please login to register!");
+
+        window.location.href = "login.html";
+
+    }
+
+}
+
+</script>
+
+<script>
+
+function registerNow(){
+
+    alert("Please login to register!");
+
+    window.location.href = "login.html";
+
+}
+
+</script>
+
+<script>
+
+function openProfile(){
+
+    if(localStorage.getItem("loggedIn") === "true"){
+
+        window.location.href = "profile.html";
+
+    }
+    else{
+
+        alert("Please login first!");
+
+        window.location.href = "login.html";
+
+    }
+
+}
+
+</script>
+
+
+<body>
+
+<!-- Navbar -->
+
+<nav>
+
+<div class="logo">
+    Home
+</div>
+
+<div class="nav-links">
+    <a href="about.html">About</a>
+    <a href="#" onclick="checkRegister()">Register</a>
+    <a href="events.html">Events</a>
+    <a href="signup.html">Sign Up</a>
+    <a href="login.html">Login</a>
+</div>
+
+<div class="profile">
+    <img src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+         alt="Profile"
+         onclick="openProfile()">
+</div>
+
+</nav>
+
+<!-- Hero Section -->
+
+<section class="hero">
+
+    <h1>EventNest</h1>
+
+    <p>
+        Discover Amazing Events, Workshops and Festivals
+    </p>
+
+    <button onclick="window.location.href='events.html'">
+    Explore Events
+    </button>
+
+</section>
+
+<!-- Featured Events -->
+
+<section class="events">
+
+<h2>Featured Events</h2>
+
+<div class="event-container">
+
+    <div class="card">
+        <h3>Tech Symposium</h3>
+        <p>15 July 2026</p>
+        <p>College Auditorium</p>
+        <button onclick="registerNow()">Register</button>
+    </div>
+
+    <div class="card">
+        <h3>Dance Fest</h3>
+        <p>20 July 2026</p>
+        <p>Main Hall</p>
+        <button onclick="registerNow()">Register</button>
+    </div>
+
+    <div class="card">
+        <h3>Photography Workshop</h3>
+        <p>25 July 2026</p>
+        <p>Seminar Hall</p>
+        <button onclick="registerNow()">Register</button>
+    </div>
+
+</div>
+
+</section>
+
+<!-- Footer -->
+
+<footer>
+
+<h3>EventNest</h3>
+
+<p>Connect • Learn • Celebrate</p>
+
+<p>© 2026 EventNest. All Rights Reserved.</p>
+
+</footer>
+
+</body>
+</html>
